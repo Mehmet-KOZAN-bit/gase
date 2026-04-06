@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+@theme {
+  --color-accent: #FF5722;
+  --color-accent-hover: #E64A19;
+  --color-background: #f9fafb;
+  --color-foreground: #111827;
+  --color-card: #ffffff;
+  --color-card-foreground: #1f2937;
+  --color-muted: #f3f4f6;
+  --color-muted-foreground: #6b7280;
+  --color-border: #e5e7eb;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #1f2937;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --border: #e5e7eb;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  @apply antialiased;
 }
+
+/* ===== ADMIN PANEL PREMIUM LIGHT THEME ===== */
+.premium-admin {
+  --admin-bg: #ffffff;
+  --admin-sidebar: #ffffff;
+  --admin-card: #ffffff;
+  --admin-border: rgba(226, 232, 240, 0.8); /* Slate 200 */
+  --admin-text: #0f172a; /* Slate 900 */
+  --admin-muted: #64748b; /* Slate 500 */
+  --admin-accent: #FF5722;
+  --admin-accent-hover: #E64A19;
+  
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
+  min-height: 100vh;
+}
+
+.premium-admin .glass-panel {
+  background: var(--admin-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--admin-border);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 24px 50px -12px rgba(0, 0, 0, 0.05);
+}
+
+.premium-admin .glass-input {
+  background: #ffffff;
+  border: 2px solid #f1f5f9; /* Slate 100 */
+  color: var(--admin-text);
+}
+
+.premium-admin .glass-input:focus {
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.1);
+  outline: none;
+}
+
+.premium-admin .admin-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px -5px rgba(0,0,0,0.03);
+}
+
+.premium-admin .admin-card:hover {
+  border-color: rgba(255, 87, 34, 0.3);
+  box-shadow: 0 20px 40px -10px rgba(255, 87, 34, 0.1);
+  transform: translateY(-2px);
+}
+
+.premium-admin .admin-btn-primary {
+  background: var(--admin-accent);
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 25px -5px rgba(255, 87, 34, 0.5);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-admin .admin-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -5px rgba(255, 87, 34, 0.6);
+  background: var(--admin-accent-hover);
+}
+
+/* Custom scrollbar for admin */
+.premium-admin ::-webkit-scrollbar { width: 8px; }
+.premium-admin ::-webkit-scrollbar-track { background: transparent; }
+.premium-admin ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+.premium-admin ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
